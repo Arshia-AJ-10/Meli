@@ -37,8 +37,6 @@ class AuthController extends Controller
         $user->password = Hash::make($req->password);
         $user->save();
 
-        $token = $user->createToken('auth_token')->plainTextToken;
-
         return response()->json([
             'message' => 'user registered',
         ], 201);
