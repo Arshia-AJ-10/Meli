@@ -35,6 +35,7 @@ class PostController extends Controller
 
         $post = new Post();
         $post->title = $req->title;
+        $post->user_id = $req->user->id;
         $post->description = $req->description;
         $post->save();
 
